@@ -11,7 +11,7 @@
 <script>
 /* Trang này chỉ tải giao diện Robot Kế toán từ Google Apps Script.
    Dữ liệu vẫn nằm trong Google Sheets/Drive của chủ ứng dụng. */
-var APP = "https://script.google.com/macros/s/AKfycbwV6XyDjzdqadkBhxMORpXzCZdK-JQMCH-Kirr7wHhVEjIcOzxM1h_CVOrl5f5-SDvG/exec";
+var APP = "https://script.google.com/macros/s/AKfycbxhRapjPrrEqfirtZ-3XMtkDzWgQZdJeACeUFebyjxpY9jMTqgjBnrpWzQd0v2ffDWR/exec";
 function nap(lan) {
   fetch(APP + "?raw=1&t=" + Date.now(), { credentials: "omit" })
     .then(function (r) { if (!r.ok) throw new Error(); return r.text(); })
