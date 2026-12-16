@@ -12,11 +12,28 @@
 /* Trang này chỉ tải giao diện Robot Kế toán từ Google Apps Script.
    Dữ liệu vẫn nằm trong Google Sheets/Drive của chủ ứng dụng. */
 var APP = "https://script.google.com/macros/s/AKfycbxhRapjPrrEqfirtZ-3XMtkDzWgQZdJeACeUFebyjxpY9jMTqgjBnrpWzQd0v2ffDWR/exec";
+/* Chỉnh bản in, không đụng tới dữ liệu.
+   Phiếu đề nghị mua sắm (phiếu mua hàng): logo nhỏ hơn khoảng 25%
+   (cao tối đa 22mm -> 16,5mm, rộng tối đa 80mm -> 60mm). Các phiếu khác giữ nguyên.
+   Nếu giao diện gốc đổi và không tìm thấy đúng chỗ thì bỏ qua, app chạy như cũ. */
+function suaBanIn(h) {
+  var logo = ".logo{max-height:22mm;";
+  var trang = '<div class="pg">';
+  if (h.split(logo).length !== 2 || h.split(trang).length !== 2) return h;
+  h = h.replace(logo, function () {
+    return ".pg.ms .logo{max-height:16.5mm!important;max-width:60mm!important}" + logo;
+  });
+  h = h.replace(trang, function () {
+    return '<div class="pg${p.loai===LOAI[0]?\' ms\':\'\'}">';
+  });
+  return h;
+}
 function nap(lan) {
   fetch(APP + "?raw=1&t=" + Date.now(), { credentials: "omit" })
     .then(function (r) { if (!r.ok) throw new Error(); return r.text(); })
     .then(function (h) {
       if (h.indexOf("<html") < 0) throw new Error();
+      h = suaBanIn(h);
       document.open(); document.write(h); document.close();
     })
     .catch(function () {
