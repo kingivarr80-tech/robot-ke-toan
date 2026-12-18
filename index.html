@@ -34,6 +34,8 @@ function nap(lan) {
     .then(function (h) {
       if (h.indexOf("<html") < 0) throw new Error();
       h = suaBanIn(h);
+      /* Mở thẳng một phiếu khi link có ?open=MÃ_PHIẾU (vd từ Việc cần làm ở Trang chủ chợ) */
+      if (/[?&]open=/.test(location.search)) h += "<scr" + "ipt>(function(){var id=new URLSearchParams(location.search).get('open');if(!id)return;var n=0,t=setInterval(function(){n++;try{if(typeof docs!=='undefined'&&docs.length&&typeof openDoc==='function'){var p=docs.find(function(d){return d.ma===id||d.id===id});if(p){clearInterval(t);openDoc(p.id);try{history.replaceState(null,'',location.pathname)}catch(e){}return}}}catch(e){}if(n>600)clearInterval(t)},500)})();</scr" + "ipt>";
       document.open(); document.write(h); document.close();
     })
     .catch(function () {
